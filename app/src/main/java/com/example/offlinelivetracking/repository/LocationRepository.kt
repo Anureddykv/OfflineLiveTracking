@@ -42,6 +42,8 @@ class LocationRepository(context: Context) {
             if (response.isSuccessful) {
                 val ids = unsynced.map { it.id }
                 dao.markAsSynced(ids)
+            }else{
+                throw Exception("Sync failed with code: ${response.code()}")
             }
         } catch (e: Exception) {
 
